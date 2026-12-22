@@ -137,6 +137,40 @@
       })
       .join("");
 
+    var shelves = (lib.shelves || [])
+      .map(function (shelf) {
+        return (
+          '<article class="path-card">' +
+          "<h2><a href=\"" +
+          escapeHtml(shelf.route) +
+          '">' +
+          escapeHtml(shelf.title) +
+          "</a></h2>" +
+          "<p>" +
+          escapeHtml(shelf.blurb) +
+          "</p>" +
+          "<ol class=\"rank-list\">" +
+          shelf.items
+            .map(function (item) {
+              return (
+                "<li><span class=\"rank rank-" +
+                escapeHtml(item.rank) +
+                '">' +
+                escapeHtml(rankLabel(item.rank)) +
+                "</span> <a href=\"" +
+                escapeHtml(item.route) +
+                '">' +
+                escapeHtml(item.title) +
+                "</a></li>"
+              );
+            })
+            .join("") +
+          "</ol>" +
+          "</article>"
+        );
+      })
+      .join("");
+
     main.innerHTML =
       '<section class="hero">' +
       '<p class="eyebrow">Decoded and defended against</p>' +
@@ -165,12 +199,111 @@
       "</div>" +
       "</section>" +
       '<section class="section">' +
+      "<h2>Four topic shelves</h2>" +
+      '<p class="hero-note">Each shelf ranks three books good, better, and best. That order is the recommendation list\'s ranking. It is not a finding that one book works better than another. Notes are on <a href="#/syntheses/topic-shelves">topic-shelves</a>.</p>' +
+      '<div class="path-grid">' +
+      shelves +
+      "</div>" +
+      "</section>" +
+      '<section class="section">' +
       "<h2>Corrections on the record</h2>" +
       "<p>" +
       escapeHtml(corrections.summary) +
       "</p>" +
       '<p><a class="text-link" href="#/syntheses/site-corrections">Read the synthesis</a> · <a class="text-link" href="#/index">Open the wiki index</a> · <a class="text-link" href="#/brief">Read the research brief</a></p>' +
       "</section>";
+  }
+
+  function rankLabel(rank) {
+    if (rank === "good") return "Good";
+    if (rank === "better") return "Better";
+    if (rank === "best") return "Best";
+    return rank;
+  }
+
+  function shelfBook(item) {
+    var related = (item.related || [])
+      .map(function (link) {
+        return '<a href="' + escapeHtml(link.route) + '">' + escapeHtml(link.title) + "</a>";
+      })
+      .join(" · ");
+    return (
+      '<article class="shelf-book">' +
+      '<span class="rank rank-' +
+      escapeHtml(item.rank) +
+      '">' +
+      escapeHtml(rankLabel(item.rank)) +
+      "</span>" +
+      "<h3><a href=\"" +
+      escapeHtml(item.route) +
+      '">' +
+      escapeHtml(item.title) +
+      "</a></h3>" +
+      '<p class="shelf-author">' +
+      escapeHtml(item.author) +
+      "</p>" +
+      "<p>" +
+      escapeHtml(item.summary || "") +
+      "</p>" +
+      (related ? '<p class="shelf-related">Already in the library: ' + related + "</p>" : "") +
+      "</article>"
+    );
+  }
+
+  function renderShelves() {
+    var shelves = state.library.shelves || [];
+    main.innerHTML =
+      '<header class="page-head">' +
+      '<p class="eyebrow">Reading shelves</p>' +
+      "<h1>Topic shelves</h1>" +
+      '<p class="standfirst">Four topics, each with three books ranked good, better, and best. The ranking is the recommendation list\'s order. Descriptions come from the wiki source notes.</p>' +
+      "</header>" +
+      shelves
+        .map(function (shelf) {
+          return (
+            '<section class="section" id="' +
+            escapeHtml(shelf.id) +
+            '">' +
+            "<h2><a href=\"" +
+            escapeHtml(shelf.route) +
+            '">' +
+            escapeHtml(shelf.title) +
+            "</a></h2>" +
+            "<p>" +
+            escapeHtml(shelf.blurb) +
+            "</p>" +
+            '<div class="shelf-grid">' +
+            shelf.items.map(shelfBook).join("") +
+            "</div>" +
+            "</section>"
+          );
+        })
+        .join("") +
+      '<p class="hero-note"><a class="text-link" href="#/syntheses/topic-shelves">Read the shelf notes</a></p>';
+  }
+
+  function renderShelf(id) {
+    var shelf = (state.library.shelves || []).find(function (item) {
+      return item.id === id;
+    });
+    if (!shelf) {
+      renderMissing();
+      return;
+    }
+    main.innerHTML =
+      '<header class="page-head">' +
+      '<p class="eyebrow">Topic shelf</p>' +
+      "<h1>" +
+      escapeHtml(shelf.title) +
+      "</h1>" +
+      '<p class="standfirst">' +
+      escapeHtml(shelf.blurb) +
+      "</p>" +
+      "</header>" +
+      '<div class="shelf-grid">' +
+      shelf.items.map(shelfBook).join("") +
+      "</div>" +
+      '<p class="hero-note"><a class="text-link" href="#/shelves">All shelves</a> · <a class="text-link" href="#/syntheses/topic-shelves">Shelf notes</a></p>';
   }
 
   function renderDecode() {
@@ -416,6 +549,7 @@
   function setActiveNav(path) {
     var key = "home";
     if (path.indexOf("/decode") === 0) key = "decode";
+    else if (path.indexOf("/shelves") === 0) key = "shelves";
     else if (path.indexOf("/library") === 0 || path.indexOf("/sources") === 0 || path.indexOf("/entities") === 0 || path.indexOf("/concepts") === 0) {
       key = "library";
     } else if (path.indexOf("/syntheses") === 0) key = "corrections";
@@ -437,6 +571,8 @@
 
     if (path === "/") renderHome();
     else if (path === "/decode") renderDecode();
+    else if (path === "/shelves") renderShelves();
+    else if (path.indexOf("/shelves/") === 0) renderShelf(path.slice("/shelves/".length));
     else if (path === "/library") renderLibrary();
     else if (path === "/search") renderSearch(route.params.q || searchInput.value);
     else if (state.pagesByRoute["#" + path]) renderPage(state.pagesByRoute["#" + path]);
