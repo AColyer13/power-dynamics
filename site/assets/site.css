@@ -311,8 +311,85 @@ a:hover {
 }
 
 .path-card ul,
-.related ul {
+.related ul,
+.rank-list {
   padding-left: 1.1rem;
+}
+
+.rank-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rank-list li {
+  margin: 0.45rem 0;
+}
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.shelf-book {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1.15rem 1.2rem;
+}
+
+.shelf-book h3 {
+  margin: 0.7rem 0 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 560;
+}
+
+.shelf-book h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shelf-author,
+.shelf-related {
+  color: var(--muted);
+}
+
+.rank {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.rank-good {
+  color: #f0b4b4;
+  border-color: #8a3030;
+}
+
+.rank-better {
+  color: #f0d48a;
+  border-color: #8a6a12;
+}
+
+.rank-best {
+  color: #b7e0c4;
+  border-color: #1f4d3a;
+}
+
+:root[data-theme="light"] .rank-good {
+  color: #8a3030;
+}
+
+:root[data-theme="light"] .rank-better {
+  color: #8a4b12;
+}
+
+:root[data-theme="light"] .rank-best {
+  color: #1f4d3a;
 }
 
 .card,
@@ -538,6 +615,7 @@ mark {
 
   .path-grid,
   .card-grid,
+  .shelf-grid,
   .counts {
     grid-template-columns: 1fr;
   }

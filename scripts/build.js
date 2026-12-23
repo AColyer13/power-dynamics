@@ -11,27 +11,40 @@ const SITE_SRC = path.join(ROOT, "site");
 const SOURCE_FILES = [
   "asch-1956.md",
   "axelrod-hamilton-1981.md",
+  "bernays-propaganda-1928.md",
   "cialdini-influence-1984.md",
   "cialdini-influence-2009.md",
   "cialdini-influence-2021.md",
+  "duke-thinking-in-bets-2018.md",
   "french-raven-1959.md",
+  "galef-scout-mindset-2021.md",
   "ghdi-ems-dispatch-1870.md",
   "giles-art-of-war-132.md",
+  "greene-48-laws-of-power.md",
+  "greene-laws-human-nature-2018.md",
   "gutenberg-prince-1232.md",
   "hagger-chatzisarantis-2015.md",
   "haney-banks-zimbardo-1973.md",
   "haslam-reicher-van-bavel-2019.md",
   "jacobs-art-of-worldly-wisdom-1904.md",
+  "kahneman-thinking-fast-slow-2011.md",
   "klein-etal-2014.md",
+  "klein-sources-of-power-1998.md",
+  "konnikova-confidence-game-2016.md",
   "le-texier-2019.md",
+  "lifton-thought-reform-1961.md",
+  "lyons-dark-triad-2019.md",
   "mcguire-1961-resistance.md",
   "mcguire-papageorgis-1961.md",
+  "mercier-sperber-enigma-2017.md",
   "milgram-1963.md",
   "papageorgis-mcguire-1961.md",
+  "paulhus-williams-2002.md",
   "raven-1964-social-influence.md",
   "raven-1974-home-school.md",
   "raven-2008-bases.md",
   "roozenbeek-linden-2019.md",
+  "sagan-demon-haunted-world-1996.md",
   "steiner-fishbein-1965.md",
   "tversky-kahneman-1974.md",
 ];
@@ -85,6 +98,12 @@ const ALLOWLIST = [
     slug: "site-corrections",
     route: "#/syntheses/site-corrections",
   },
+  {
+    rel: "research/wiki/syntheses/topic-shelves.md",
+    type: "synthesis",
+    slug: "topic-shelves",
+    route: "#/syntheses/topic-shelves",
+  },
   ...SOURCE_FILES.map((name) => ({
     rel: "research/wiki/sources/" + name,
     type: "source",
@@ -110,6 +129,168 @@ const SITE_ASSETS = [
   "404.html",
   "assets/site.css",
   "assets/site.js",
+];
+
+const SHELVES = [
+  {
+    id: "dangerous-psychology",
+    title: "Dangerous Psychology",
+    blurb:
+      "Personality, confidence games, and the Dark Triad. The good / better / best order is the recommendation list's ranking, not a finding of this library.",
+    items: [
+      {
+        rank: "good",
+        title: "The Laws of Human Nature",
+        author: "Robert Greene",
+        slug: "greene-laws-human-nature-2018",
+        related: [],
+      },
+      {
+        rank: "better",
+        title: "The Confidence Game",
+        author: "Maria Konnikova",
+        slug: "konnikova-confidence-game-2016",
+        related: [],
+      },
+      {
+        rank: "best",
+        title: "The Dark Triad of Personality",
+        author: "Minna Lyons",
+        slug: "lyons-dark-triad-2019",
+        related: ["paulhus-williams-2002"],
+      },
+    ],
+  },
+  {
+    id: "mind-control",
+    title: "Mind Control",
+    blurb:
+      "Persuasion, propaganda, and thought reform. Cialdini's Influence already sits in this library and is linked here rather than filed again.",
+    items: [
+      {
+        rank: "good",
+        title: "Influence: The Psychology of Persuasion",
+        author: "Robert B. Cialdini",
+        slug: "cialdini-influence-1984",
+        related: [
+          "cialdini-six-principles",
+          "robert-b-cialdini",
+          "cialdini-influence-2009",
+          "cialdini-influence-2021",
+        ],
+      },
+      {
+        rank: "better",
+        title: "Propaganda",
+        author: "Edward Bernays",
+        slug: "bernays-propaganda-1928",
+        related: [],
+      },
+      {
+        rank: "best",
+        title: "Thought Reform and the Psychology of Totalism",
+        author: "Robert Jay Lifton",
+        slug: "lifton-thought-reform-1961",
+        related: [],
+      },
+    ],
+  },
+  {
+    id: "critical-thinking",
+    title: "Critical Thinking",
+    blurb:
+      "Scientific defense against credulity, scout-style truth seeking, and the uses of reason. Chapter claims stay off these cards unless a source note opened the text.",
+    items: [
+      {
+        rank: "good",
+        title: "The Demon-Haunted World",
+        author: "Carl Sagan",
+        slug: "sagan-demon-haunted-world-1996",
+        related: [],
+      },
+      {
+        rank: "better",
+        title: "The Scout Mindset",
+        author: "Julia Galef",
+        slug: "galef-scout-mindset-2021",
+        related: [],
+      },
+      {
+        rank: "best",
+        title: "The Enigma of Reason",
+        author: "Hugo Mercier and Dan Sperber",
+        slug: "mercier-sperber-enigma-2017",
+        related: [],
+      },
+    ],
+  },
+  {
+    id: "decision-making",
+    title: "Decision Making",
+    blurb:
+      "Judgment under uncertainty, thinking in bets, and expert decisions in the field. Kahneman and Tversky pages already in the library are linked from the first card.",
+    items: [
+      {
+        rank: "good",
+        title: "Thinking, Fast and Slow",
+        author: "Daniel Kahneman",
+        slug: "kahneman-thinking-fast-slow-2011",
+        related: [
+          "tversky-kahneman-1974",
+          "anchoring-1974",
+          "amos-tversky-daniel-kahneman",
+          "many-labs-anchoring-currency-2014",
+        ],
+      },
+      {
+        rank: "better",
+        title: "Thinking in Bets",
+        author: "Annie Duke",
+        slug: "duke-thinking-in-bets-2018",
+        related: [],
+      },
+      {
+        rank: "best",
+        title: "Sources of Power",
+        author: "Gary Klein",
+        slug: "klein-sources-of-power-1998",
+        related: [],
+      },
+    ],
+  },
+  {
+    id: "strategy-and-power",
+    title: "Strategy and power books",
+    ranked: false,
+    blurb:
+      "Read these books to recognize and understand the tactics they describe. Existing Prince, Gracián, and Art of War pages are linked here rather than filed again.",
+    items: [
+      {
+        title: "The 48 Laws of Power",
+        author: "Robert Greene",
+        slug: "greene-48-laws-of-power",
+        related: ["greene-laws-human-nature-2018"],
+      },
+      {
+        title: "The Prince",
+        author: "Niccolò Machiavelli",
+        slug: "princely-faith",
+        related: ["gutenberg-prince-1232", "niccolo-machiavelli"],
+      },
+      {
+        title: "The Art of Worldly Wisdom",
+        author: "Baltasar Gracián",
+        slug: "jacobs-concealment",
+        related: ["jacobs-art-of-worldly-wisdom-1904", "baltasar-gracian"],
+      },
+      {
+        title: "The Art of War",
+        author: "Sun Tzu",
+        slug: "deception-giles-chapter-i",
+        related: ["giles-art-of-war-132", "sun-tzu"],
+      },
+    ],
+  },
 ];
 
 const READING_PATHS = [
@@ -719,7 +900,7 @@ function copyFile(from, to) {
 }
 
 function assertAllowlist() {
-  if (SOURCE_FILES.length !== 25) fail("expected 25 source files in the allowlist");
+  if (SOURCE_FILES.length !== 38) fail("expected 38 source files in the allowlist");
   if (ENTITY_FILES.length !== 18) fail("expected 18 entity files in the allowlist");
   if (CONCEPT_FILES.length !== 15) fail("expected 15 concept files in the allowlist");
 
@@ -846,13 +1027,51 @@ function build() {
         }),
       };
     }),
+    shelves: SHELVES.map(function (shelf) {
+      return {
+        id: shelf.id,
+        title: shelf.title,
+        blurb: shelf.blurb,
+        ranked: shelf.ranked !== false,
+        route: "#/shelves/" + shelf.id,
+        items: shelf.items.map(function (item) {
+          const page = pagesBySlug[item.slug];
+          if (!page) fail("shelf references missing slug: " + item.slug);
+          const related = (item.related || []).map(function (slug) {
+            const linked = pagesBySlug[slug];
+            if (!linked) fail("shelf related slug missing: " + slug);
+            return { slug: linked.slug, title: linked.title, route: linked.route };
+          });
+          return {
+            rank: item.rank || "",
+            title: item.title,
+            author: item.author,
+            slug: page.slug,
+            route: page.route,
+            summary: page.summary,
+            status: page.status,
+            related: related,
+          };
+        }),
+      };
+    }),
     pages: publicPages,
   };
 
-  if (library.counts.sources !== 25) fail("compiled source count is " + library.counts.sources);
+  if (library.counts.sources !== 38) fail("compiled source count is " + library.counts.sources);
   if (library.counts.entities !== 18) fail("compiled entity count is " + library.counts.entities);
   if (library.counts.concepts !== 15) fail("compiled concept count is " + library.counts.concepts);
-  if (library.counts.syntheses !== 1) fail("compiled synthesis count is " + library.counts.syntheses);
+  if (library.counts.syntheses !== 2) fail("compiled synthesis count is " + library.counts.syntheses);
+  if (!library.shelves || library.shelves.length !== 5) fail("expected 5 topic shelves");
+  library.shelves.forEach(function (shelf) {
+    if (shelf.ranked) {
+      if (!shelf.items || shelf.items.length !== 3) fail("shelf " + shelf.id + " must have three ranked books");
+      const ranks = shelf.items.map(function (item) { return item.rank; }).join(",");
+      if (ranks !== "good,better,best") fail("shelf " + shelf.id + " ranks are " + ranks);
+    } else if (!shelf.items || shelf.items.length < 3) {
+      fail("unranked shelf " + shelf.id + " must list its books");
+    }
+  });
 
   fs.writeFileSync(path.join(OUT, "data", "library.json"), JSON.stringify(library));
   fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
