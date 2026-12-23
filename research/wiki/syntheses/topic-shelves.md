@@ -1,8 +1,8 @@
 # Topic shelves
 
-Live status: KEEP for the four topic names, the good / better / best order, and the book titles as given for this library. The ranking is that list's order. It is not a finding that one book is better than another.
+Live status: KEEP for the four topic names, the good / better / best order, the book titles as given for this library, and the later Strategy and power books shelf. The ranking is that list's order. It is not a finding that one book is better than another.
 
-This page records four reading shelves added to Architecture of Influence.
+This page records the reading shelves added to Architecture of Influence. The Strategy and power books shelf is for recognizing and understanding the tactics those books describe. It is not a how-to for using them.
 
 Each shelf entry below points to a wiki source note. Where the library already held the text, the shelf links that existing page. No four-part concept reading was added for a book whose chapters were not opened.
 
@@ -77,6 +77,20 @@ This shelf groups three titles on judgment under uncertainty, probabilistic choi
 ### Best
 
 *Sources of Power*, Gary Klein. Source: [[klein-sources-of-power-1998]]. The MIT Press page describes a naturalistic study of how experienced people decide under time pressure and high stakes. The chapters were not opened. The Macmillan introduction excerpt for Kahneman's book also names Klein; that mention is recorded on [[kahneman-thinking-fast-slow-2011]].
+
+## Strategy and power books
+
+Shelf id: `strategy-and-power`
+
+This shelf is unranked. It gathers *The 48 Laws of Power* with strategy and power books the library already holds. Existing pages are linked. No second page was filed for *The Prince*, *The Art of Worldly Wisdom*, or *The Art of War*.
+
+*The 48 Laws of Power*, Robert Greene. Source: [[greene-48-laws-of-power]]. The Penguin Random House page describes 48 laws drawn from Machiavelli, Sun Tzu, and Clausewitz, and names Law 1, Law 15, and Law 28. The Profile page also names Law 3, Conceal Your Intentions. The chapters were not opened. Greene's other book already on the Dangerous Psychology shelf is [[greene-laws-human-nature-2018]].
+
+*The Prince*, Niccolò Machiavelli. The library already holds Marriott's translation. Open [[princely-faith]], [[gutenberg-prince-1232]], and [[niccolo-machiavelli]]. Chapter XVIII's fox-and-lion sentence and the appearance sentence are KEEP on those pages.
+
+*The Art of Worldly Wisdom*, Baltasar Gracián. The library already holds Jacobs's translation. Open [[jacobs-concealment]], [[jacobs-art-of-worldly-wisdom-1904]], and [[baltasar-gracian]]. Maxim 98 on concealing intentions is KEEP on those pages.
+
+*The Art of War*, Sun Tzu, in Lionel Giles's translation. The library already holds that text. Open [[deception-giles-chapter-i]], [[giles-art-of-war-132]], and [[sun-tzu]]. Chapter I, paragraphs 18 and 19, on deception, are KEEP on those pages.
 
 ## Limits
 

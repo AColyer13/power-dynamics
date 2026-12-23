@@ -152,12 +152,17 @@
           "<ol class=\"rank-list\">" +
           shelf.items
             .map(function (item) {
+              var rankHtml = item.rank
+                ? '<span class="rank rank-' +
+                  escapeHtml(item.rank) +
+                  '">' +
+                  escapeHtml(rankLabel(item.rank)) +
+                  "</span> "
+                : "";
               return (
-                "<li><span class=\"rank rank-" +
-                escapeHtml(item.rank) +
-                '">' +
-                escapeHtml(rankLabel(item.rank)) +
-                "</span> <a href=\"" +
+                "<li>" +
+                rankHtml +
+                "<a href=\"" +
                 escapeHtml(item.route) +
                 '">' +
                 escapeHtml(item.title) +
@@ -199,8 +204,8 @@
       "</div>" +
       "</section>" +
       '<section class="section">' +
-      "<h2>Four topic shelves</h2>" +
-      '<p class="hero-note">Each shelf ranks three books good, better, and best. That order is the recommendation list\'s ranking. It is not a finding that one book works better than another. Notes are on <a href="#/syntheses/topic-shelves">topic-shelves</a>.</p>' +
+      "<h2>Topic shelves</h2>" +
+      '<p class="hero-note">Four shelves rank three books good, better, and best. That order is the recommendation list\'s ranking. It is not a finding that one book works better than another. A fifth shelf gathers strategy and power books for recognizing those tactics. Notes are on <a href="#/syntheses/topic-shelves">topic-shelves</a>.</p>' +
       '<div class="path-grid">' +
       shelves +
       "</div>" +
@@ -229,11 +234,13 @@
       .join(" · ");
     return (
       '<article class="shelf-book">' +
-      '<span class="rank rank-' +
-      escapeHtml(item.rank) +
-      '">' +
-      escapeHtml(rankLabel(item.rank)) +
-      "</span>" +
+      (item.rank
+        ? '<span class="rank rank-' +
+          escapeHtml(item.rank) +
+          '">' +
+          escapeHtml(rankLabel(item.rank)) +
+          "</span>"
+        : "") +
       "<h3><a href=\"" +
       escapeHtml(item.route) +
       '">' +
@@ -256,7 +263,7 @@
       '<header class="page-head">' +
       '<p class="eyebrow">Reading shelves</p>' +
       "<h1>Topic shelves</h1>" +
-      '<p class="standfirst">Four topics, each with three books ranked good, better, and best. The ranking is the recommendation list\'s order. Descriptions come from the wiki source notes.</p>' +
+      '<p class="standfirst">Four topics rank three books good, better, and best. That ranking is the recommendation list\'s order. A further shelf gathers strategy and power books so a reader can recognize the tactics they describe. Descriptions come from the wiki source notes.</p>' +
       "</header>" +
       shelves
         .map(function (shelf) {

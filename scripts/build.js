@@ -20,6 +20,7 @@ const SOURCE_FILES = [
   "galef-scout-mindset-2021.md",
   "ghdi-ems-dispatch-1870.md",
   "giles-art-of-war-132.md",
+  "greene-48-laws-of-power.md",
   "greene-laws-human-nature-2018.md",
   "gutenberg-prince-1232.md",
   "hagger-chatzisarantis-2015.md",
@@ -254,6 +255,39 @@ const SHELVES = [
         author: "Gary Klein",
         slug: "klein-sources-of-power-1998",
         related: [],
+      },
+    ],
+  },
+  {
+    id: "strategy-and-power",
+    title: "Strategy and power books",
+    ranked: false,
+    blurb:
+      "Read these books to recognize and understand the tactics they describe. Existing Prince, Gracián, and Art of War pages are linked here rather than filed again.",
+    items: [
+      {
+        title: "The 48 Laws of Power",
+        author: "Robert Greene",
+        slug: "greene-48-laws-of-power",
+        related: ["greene-laws-human-nature-2018"],
+      },
+      {
+        title: "The Prince",
+        author: "Niccolò Machiavelli",
+        slug: "princely-faith",
+        related: ["gutenberg-prince-1232", "niccolo-machiavelli"],
+      },
+      {
+        title: "The Art of Worldly Wisdom",
+        author: "Baltasar Gracián",
+        slug: "jacobs-concealment",
+        related: ["jacobs-art-of-worldly-wisdom-1904", "baltasar-gracian"],
+      },
+      {
+        title: "The Art of War",
+        author: "Sun Tzu",
+        slug: "deception-giles-chapter-i",
+        related: ["giles-art-of-war-132", "sun-tzu"],
       },
     ],
   },
@@ -866,7 +900,7 @@ function copyFile(from, to) {
 }
 
 function assertAllowlist() {
-  if (SOURCE_FILES.length !== 37) fail("expected 37 source files in the allowlist");
+  if (SOURCE_FILES.length !== 38) fail("expected 38 source files in the allowlist");
   if (ENTITY_FILES.length !== 18) fail("expected 18 entity files in the allowlist");
   if (CONCEPT_FILES.length !== 15) fail("expected 15 concept files in the allowlist");
 
@@ -998,6 +1032,7 @@ function build() {
         id: shelf.id,
         title: shelf.title,
         blurb: shelf.blurb,
+        ranked: shelf.ranked !== false,
         route: "#/shelves/" + shelf.id,
         items: shelf.items.map(function (item) {
           const page = pagesBySlug[item.slug];
@@ -1008,7 +1043,7 @@ function build() {
             return { slug: linked.slug, title: linked.title, route: linked.route };
           });
           return {
-            rank: item.rank,
+            rank: item.rank || "",
             title: item.title,
             author: item.author,
             slug: page.slug,
@@ -1023,15 +1058,19 @@ function build() {
     pages: publicPages,
   };
 
-  if (library.counts.sources !== 37) fail("compiled source count is " + library.counts.sources);
+  if (library.counts.sources !== 38) fail("compiled source count is " + library.counts.sources);
   if (library.counts.entities !== 18) fail("compiled entity count is " + library.counts.entities);
   if (library.counts.concepts !== 15) fail("compiled concept count is " + library.counts.concepts);
   if (library.counts.syntheses !== 2) fail("compiled synthesis count is " + library.counts.syntheses);
-  if (!library.shelves || library.shelves.length !== 4) fail("expected 4 topic shelves");
+  if (!library.shelves || library.shelves.length !== 5) fail("expected 5 topic shelves");
   library.shelves.forEach(function (shelf) {
-    if (!shelf.items || shelf.items.length !== 3) fail("shelf " + shelf.id + " must have three ranked books");
-    const ranks = shelf.items.map(function (item) { return item.rank; }).join(",");
-    if (ranks !== "good,better,best") fail("shelf " + shelf.id + " ranks are " + ranks);
+    if (shelf.ranked) {
+      if (!shelf.items || shelf.items.length !== 3) fail("shelf " + shelf.id + " must have three ranked books");
+      const ranks = shelf.items.map(function (item) { return item.rank; }).join(",");
+      if (ranks !== "good,better,best") fail("shelf " + shelf.id + " ranks are " + ranks);
+    } else if (!shelf.items || shelf.items.length < 3) {
+      fail("unranked shelf " + shelf.id + " must list its books");
+    }
   });
 
   fs.writeFileSync(path.join(OUT, "data", "library.json"), JSON.stringify(library));

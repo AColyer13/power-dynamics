@@ -15,6 +15,7 @@ Catalog of `wiki/` pages. Read this before a query. Four sections, in this order
 - [[galef-scout-mindset-2021]] — Portfolio publisher page. Soldier and scout mindsets. Chapters not opened. Status: KEEP.
 - [[ghdi-ems-dispatch-1870]] — GHDI English texts of the 13 July 1870 dispatch, citing Snyder pp. 215–216. Status: KEEP.
 - [[giles-art-of-war-132]] — Giles, *The Art of War*, Gutenberg ebook 132, Chapter I, paragraphs 18 and 19. Status: KEEP.
+- [[greene-48-laws-of-power]] — Penguin Random House, Profile, and Open Library pages. Chapters not opened. Status: KEEP.
 - [[greene-laws-human-nature-2018]] — Penguin page and Profile preview contents. Eighteen laws. Chapters not opened. Status: KEEP.
 - [[gutenberg-prince-1232]] — Marriott's *The Prince*, Gutenberg ebook 1232, chapters XVIII and XXI. Status: KEEP.
 - [[hagger-chatzisarantis-2015]] — KU Leuven file cited as *Perspectives on Psychological Science* (2015), pages X–X. RTV d = 0.020. RT point estimate disagrees inside the file. Status: KEEP.
@@ -84,4 +85,4 @@ Catalog of `wiki/` pages. Read this before a query. Four sections, in this order
 ## Syntheses
 
 - [[site-corrections]] — KEEP supports three site essays. No copy edit. Status: KEEP.
-- [[topic-shelves]] — Four shelves, good / better / best. Status: KEEP.
+- [[topic-shelves]] — Four ranked shelves, plus Strategy and power books. Status: KEEP.
